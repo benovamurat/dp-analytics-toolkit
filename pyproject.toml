@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dp-analytics-toolkit"
+version = "0.1.0"
+description = "Differential privacy toolkit for product analytics: Laplace and Gaussian mechanisms, Renyi DP accounting, randomized response, RAPPOR, DP histograms and top-k."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Murat Ova", email = "murat@productphilosophy.com" },
+]
+keywords = [
+    "differential-privacy",
+    "privacy",
+    "laplace-mechanism",
+    "gaussian-mechanism",
+    "renyi-dp",
+    "randomized-response",
+    "rappor",
+    "analytics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+    "Topic :: Security",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[project.urls]
+Homepage = "https://productphilosophy.com"
+Blog = "https://productphilosophy.com/articles/privacy-preserving-analytics-differential-privacy"
+Repository = "https://github.com/benovamurat/dp-analytics-toolkit"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    "ignore::UserWarning",
+    "ignore::FutureWarning",
+    "ignore::DeprecationWarning",
+]
